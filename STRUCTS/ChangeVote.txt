@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Contract {
+    enum Choices { Yes, No, Abstain }
+
+    struct Vote {
+        Choices choice;
+        address voter;
+    }
+
+    Vote[] public votes;
+    mapping(address => bool) public hasVoted;
+    mapping(address => uint) private voteIndex; // store index for quick update
+
+    function createVote(Choices choice) external {
+        require(!hasVoted[msg.sender], "Already voted");
+        hasVoted[msg.sender] = true;
+        votes.push(Vote(choice, msg.sender));
+        voteIndex[msg.sender] = votes.length - 1;
+    }
+
+    function changeVote(Choices newChoice) external {
+        require(hasVoted[msg.sender], "No existing vote");
+        uint index = voteIndex[msg.sender];
+        votes[index].choice = newChoice;
+    }
+
+    function findChoice(address voter) external view returns (Choices) {
+        require(hasVoted[voter], "No vote found");
+        uint index = voteIndex[voter];
+        return votes[index].choice;
+    }
+}

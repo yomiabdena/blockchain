@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract StackClub {
+    address[] public members;
+    mapping(address => bool) public isMember;
+
+    // Constructor adds the deployer as the first member
+    constructor() {
+        members.push(msg.sender);
+        isMember[msg.sender] = true;
+    }
+
+    // Add a new member (only existing members can call)
+    function addMember(address newMember) external {
+        require(isMember[msg.sender], "Only existing members can add new members");
+        require(!isMember[newMember], "Already a member");
+        members.push(newMember);
+        isMember[newMember] = true;
+    }
+
+    // Remove the last member (only existing members can call)
+    function removeLastMember() external {
+        require(isMember[msg.sender], "Only existing members can remove members");
+        require(members.length > 0, "No members to remove");
+        address lastMember = members[members.length - 1];
+        members.pop();
+        isMember[lastMember] = false;
+    }
+}

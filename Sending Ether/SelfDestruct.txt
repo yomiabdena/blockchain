@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Contract {
+    address public owner;
+    address public charity;
+
+    // Constructor accepts charity address
+    constructor(address _charity) {
+        owner = msg.sender;
+        charity = _charity;
+    }
+
+    // Receive Ether without calldata
+    receive() external payable {}
+
+    // When donate is called, self-destruct and send all funds to charity
+    function donate() external {
+        selfdestruct(payable(charity));
+    }
+}

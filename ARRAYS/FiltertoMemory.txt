@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Contract {
+    function filterEven(uint[] memory arr) external pure returns (uint[] memory) {
+        // Count even numbers first to allocate the correct size
+        uint count = 0;
+        for (uint i = 0; i < arr.length; i++) {
+            if (arr[i] % 2 == 0) {
+                count++;
+            }
+        }
+        
+        // Create a new array in memory with the exact size
+        uint[] memory evens = new uint[](count);
+        uint index = 0;
+        for (uint i = 0; i < arr.length; i++) {
+            if (arr[i] % 2 == 0) {
+                evens[index] = arr[i];
+                index++;
+            }
+        }
+        return evens;
+    }
+}

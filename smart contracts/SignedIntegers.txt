@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Contract {
+    int8 public a = 5;   // positive
+    int8 public b = -3;  // negative
+
+    int16 public difference;
+
+    constructor() {
+        // Compute absolute difference
+        if (a > b) {
+            difference = int16(a - b);
+        } else {
+            difference = int16(b - a);
+        }
+    }
+}
